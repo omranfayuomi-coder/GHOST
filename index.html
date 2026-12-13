@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة قطاع FPI الرسمية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+        :root {
+            --bg-main: #0f131a;
+            --bg-card: #161b24;
+            --bg-row-alt: #1c222e;
+            --accent-gold: #f5b921;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #283142;
+            --badge-bg: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #0b0e14;
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--accent-gold), #d97706);
+            color: #000;
+            font-weight: 900;
+            font-size: 1.5rem;
+            padding: 4px 14px;
+            border-radius: 6px;
+            letter-spacing: 2px;
+        }
+
+        .logo-title h1 {
+            font-size: 1.25rem;
+            color: #fff;
+        }
+
+        .logo-title span {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent-gold);
+            color: #000;
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            background-color: var(--bg-card);
+            border-right: 4px solid var(--accent-gold);
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin-bottom: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .controls-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box, .filter-select {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .search-box {
+            width: 230px;
+        }
+
+        .search-box:focus, .filter-select:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .table-wrapper {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        th {
+            background-color: #131926;
+            color: var(--accent-gold);
+            padding: 14px 16px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--bg-row-alt);
+        }
+
+        tr:hover {
+            background-color: #222a38;
+        }
+
+        .code-badge {
+            display: inline-block;
+            background-color: var(--badge-bg);
+            border: 1px solid #3b4b68;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            font-weight: bold;
+            direction: ltr;
+        }
+
+        .rank-tag {
+            display: inline-block;
+            background-color: rgba(245, 185, 33, 0.12);
+            border: 1px solid rgba(245, 185, 33, 0.35);
+            color: var(--accent-gold);
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            direction: ltr;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            color: var(--accent-gold);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card ul li strong {
+            color: #fff;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .status-leave {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+        }
+
+        .status-suspended {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .add-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+            margin-bottom: 1.2rem;
+            background: var(--bg-card);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .add-form input, .add-form select, .add-form textarea {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 9px 12px;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .add-form input:focus, .add-form select:focus, .add-form textarea:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .btn {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.88rem;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-gold);
+            color: #000;
+            padding: 9px 18px;
+        }
+
+        .btn-secondary {
+            background-color: var(--badge-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-danger {
+            background-color: rgba(239, 68, 68, 0.18);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+        }
+
+        .btn-toggle {
+            background-color: rgba(245, 185, 33, 0.15);
+            color: var(--accent-gold);
+            border: 1px solid rgba(245, 185, 33, 0.35);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            margin-left: 6px;
+        }
+
+        .btn-edit {
+            background-color: rgba(59, 130, 246, 0.18);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            margin-left: 6px;
+        }
+
+        .btn-promote {
+            background-color: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            margin-left: 6px;
+        }
+
+        .btn-copy {
+            background-color: rgba(245, 185, 33, 0.14);
+            color: var(--accent-gold);
+            border: 1px solid rgba(245, 185, 33, 0.3);
+            padding: 3px 9px;
+            font-size: 0.78rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 6px;
+            display: inline-block;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .stat-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .stat-pill strong {
+            color: var(--accent-gold);
+        }
+
+        .apply-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .apply-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .apply-grid input, .apply-grid select, .apply-form textarea {
+            width: 100%;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .apply-grid input:focus, .apply-grid select:focus, .apply-form textarea:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            background: var(--accent-gold);
+            color: #000;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 999;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-badge">FPI</div>
+            <div class="logo-title">
+                <h1>قطاع FPI الأمني</h1>
+                <span>القيادة العامة والعمليات المركزية</span>
+            </div>
+        </div>
+        <nav>
+            <button class="nav-btn active" onclick="showPage('protocols', this)">البروتوكولات العسكرية</button>
+            <button class="nav-btn" onclick="showPage('soldiersNames', this)">أسماء العساكر</button>
+            <button class="nav-btn" onclick="showPage('affairsNames', this)">أسماء الشؤون</button>
+            <button class="nav-btn" onclick="showPage('academyNames', this)">أسماء الأكاديمي</button>
+            <button class="nav-btn" onclick="showPage('traineesNames', this)">أسماء المتدربين</button>
+            <button class="nav-btn" onclick="showPage('affairs', this)">الشؤون الإدارية</button>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- ================= الصفحة 1: البروتوكولات العسكرية ================= -->
+        <div id="protocols" class="page-section active">
+            <div class="section-header">
+                <h2>1. أكواد الكود (Codes)</h2>
+                <input type="text" class="search-box" id="searchProtocols" onkeyup="filterProtocols()" placeholder="ابحث عن كود أو معنى أو نطق...">
+            </div>
+
+            <div class="table-wrapper">
+                <table class="protocol-table">
+                    <thead>
+                        <tr>
+                            <th>البلاغ</th>
+                            <th>طريقة النطق</th>
+                            <th>الاختصار / المعنى</th>
+                            <th>مثال</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-badge">Dispatch</span></td>
+                            <td>دسباتش</td>
+                            <td>دسباتش</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">Code 0</span></td>
+                            <td>كود زيرو</td>
+                            <td>عموم الوحدات تتجه للحاله (استنفار امني)</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">Code 1</span></td>
+                            <td>كود ون</td>
+                            <td>بدون أضواء أو الونات</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">Code 2</span></td>
+                            <td>كود تو</td>
+                            <td>شغل أضواء المركبة فقط</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">Code 3</span></td>
+                            <td>كود ثري</td>
+                            <td>شغل الونات وأضواء المركبة</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">Code 4</span></td>
+                            <td>كود فور</td>
+                            <td>المكان آمن وخالي</td>
+                            <td>من (اليونت) الى (دسباتش) اخر 6-10 كود 4</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">Code 5</span></td>
+                            <td>كود فايف</td>
+                            <td>جاري التحقق من المكان أو الحالة وتفتيش المنطقة</td>
+                            <td>من (اليونت) الى (دسباتش) كود 6 حاليا في اخر بلاغ 7-10</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">Code 6</span></td>
+                            <td>كود سكس</td>
+                            <td>مسح البصمات وتصوير مسرح الجريمة ورفع تقرير</td>
+                            <td>من (اليونت) الى (دسباتش) اخر بلاغ 7-10 كود 4 جاري عمل كود 7</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">Code 7</span></td>
+                            <td>كود سفن</td>
+                            <td>أخذ حبه أو سحر أو مشاكل تقنيه</td>
+                            <td>من (اليونت) الى (دسباتش) باك تو سيرفر بعد حالة 7<br>من (اليونت) الى (دسباتش) اخر بلاغ شوت فاير المجرم حالة 7</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-header">
+                <h2>2. أكواد Ten Codes & Zero Codes</h2>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="protocol-table">
+                    <thead>
+                        <tr>
+                            <th>الكود</th>
+                            <th>طريقة النطق</th>
+                            <th>المعنى / الاختصار</th>
+                            <th>مثال للراديو</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-badge">0-1</span></td>
+                            <td>زيرو ون</td>
+                            <td>استراحه أو تسجيل خروج مؤقت</td>
+                            <td>من (اليونت) للمركز العمليات 0-1</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">0-2</span></td>
+                            <td>زيرو تو</td>
+                            <td>الاشاره واضحه</td>
+                            <td>عمليات 3-10 - (مركز العمليات: 2-0) او الاشارة غير واضحه</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">0-3</span></td>
+                            <td>زيرو ثري</td>
+                            <td>التأكد من إشارة الراديو</td>
+                            <td>عمليات 3-10 - (مركز العمليات: 3-0) او الاشارة غير واضحه</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">0-4</span></td>
+                            <td>زيرو فور</td>
+                            <td>الغاء البلاغ</td>
+                            <td>(اليونت) للمركز العمليات يوجد 37-10 امامي وجه لي 32-10 - (اليونت) للمركز العمليات 5-10</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">0-5</span></td>
+                            <td>زيرو فايف</td>
+                            <td>الشرطي مشغول</td>
+                            <td>(مركز العمليات): يونت 447 19-10 باسرع وقت - (اليونت) يونت 447 6-10</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">0-6</span></td>
+                            <td>زيرو سكس</td>
+                            <td>كرر البلاغ</td>
+                            <td>(دسباتش) 0-6</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">0-7</span></td>
+                            <td>زيرو سفن</td>
+                            <td>تسجيل خروج</td>
+                            <td>من (اليونت) الى (دسباتش) 0-7</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">0-8</span></td>
+                            <td>زيرو ايت</td>
+                            <td>تسجيل دخول</td>
+                            <td>من (اليونت) الى (دسباتش) 0-8</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">0-9</span></td>
+                            <td>زيرو ناين</td>
+                            <td>وحدة نقل</td>
+                            <td>من (اليونت) الى (دسباتش) احتاج 0-9 (الموقع)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-0</span></td>
+                            <td>تن زيرو</td>
+                            <td>الشرطي بحاجه لمسعف</td>
+                            <td>من (اليونت) الى (دسباتش) احتاج 10-0 (الموقع)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-1</span></td>
+                            <td>تن - ون</td>
+                            <td>مطاردة مركبة</td>
+                            <td>من (اليونت) الى (دسباتش) امامي حالة 10-1 (نوع المركبة) (لون المركبة) (السبب) (الموقع) ايضا احتاج 10-23 - اخر حالة 10-3 تحولت 10-1</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-2</span></td>
+                            <td>تن - تو</td>
+                            <td>غير صحيح</td>
+                            <td>في حال جاك بلاغ في الراديو وانت ما سويته تقول 10-2</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-3</span></td>
+                            <td>تن - ثري</td>
+                            <td>استيقاف مروري</td>
+                            <td>من (اليونت) الى (دسباتش) امامي حالة 10-3 (نوع المركبة) (لون المركبة) (السبب) (الموقع)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-4</span></td>
+                            <td>تن - فور</td>
+                            <td>علم</td>
+                            <td>في حال جاك بلاغ في الراديو وانت سويته او سمعته تقول 10-4</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-5</span></td>
+                            <td>تن - فايف</td>
+                            <td>سرقة سياره</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-6</span></td>
+                            <td>تن - سكس</td>
+                            <td>سرقة بقاله</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-7</span></td>
+                            <td>تن - سفن</td>
+                            <td>سرقة منازل</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-8</span></td>
+                            <td>تن - ايت</td>
+                            <td>سرقة ATM</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-9</span></td>
+                            <td>تن - ناين</td>
+                            <td>سرقة مغسلة (Laundromat)</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-10</span></td>
+                            <td>تن - تن</td>
+                            <td>سرقة مصرف</td>
+                            <td>(البلاغ = بلاغ سرقة من السرقات)<br>من (اليونت) الى (دسباتش) هل لي الاذن بتوجه الى اخر بلاغ (البلاغ)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-11</span></td>
+                            <td>تن - ألفن</td>
+                            <td>سرقة الديجتل</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-19</span></td>
+                            <td>تن - لاينتين</td>
+                            <td>مطاردة على الاقدام</td>
+                            <td>من (اليونت) الى (دسباتش) اخر بلاغ 10-1 تحول 10-19 (مواصفات الشخص)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-20</span></td>
+                            <td>تن - توينتي</td>
+                            <td>موقعك</td>
+                            <td>من (اليونت) الى (دسباتش) امامي حالة شوت فاير احتاج 10-23 - (مركز العمليات) 10-20 ؟ - الكراجات الحمراء</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-23</span></td>
+                            <td>تن -تولي ثري</td>
+                            <td>احتاج دعم</td>
+                            <td>من (اليونت) الى (دسباتش) احتاج 10-23 (الموقع)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-30</span></td>
+                            <td>تن-ثيرتي</td>
+                            <td>استيقاف جنائي</td>
+                            <td>من (اليونت) to Dispatch امامي المركبة المشاركة باخر حالة 10-10 (مواصفات المركبة والاشخاص) احتاج 10-23 بأسرع وقت لمباشرة 10-30</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">10-33</span></td>
+                            <td>تن- ثيرتي ثري</td>
+                            <td>الشرطي مخطوف</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-badge">Shoot fire</span></td>
+                            <td>شوت فاير</td>
+                            <td>تبادل اطلاق نار</td>
+                            <td>(اليونت) للمركز العمليات امامي shoot fire احتاج 10-23 في (الموقع) - اخر بلاغ shoot fire كود 4</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================= الصفحة 2: أسماء العساكر ================= -->
+        <div id="soldiersNames" class="page-section">
+            <div class="section-header">
+                <h2>سجل أسماء العساكر - قطاع FPI</h2>
+                <div class="controls-bar">
+                    <input type="text" class="search-box" id="searchSoldiers" oninput="renderRoster('soldiers')" placeholder="ابحث بالاسم أو الكود أو الرتبة...">
+                    <select class="filter-select" id="filterStatusSoldiers" onchange="renderRoster('soldiers')">
+                        <option value="ALL">جميع الحالات</option>
+                        <option value="في الخدمة">في الخدمة</option>
+                        <option value="إجازة">إجازة</option>
+                        <option value="موقوف">موقوف</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportRoster('soldiers')">تصدير JSON</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importSoldiers').click()">استيراد</button>
+                    <input type="file" id="importSoldiers" accept=".json" style="display:none" onchange="importRoster(event, 'soldiers')">
+                    <button class="btn btn-secondary" onclick="resetRoster('soldiers')">استعادة الافتراضي</button>
+                </div>
+            </div>
+
+            <div class="stats-bar" id="statsSoldiers"></div>
+
+            <form class="add-form" onsubmit="addMember(event, 'soldiers')">
+                <input type="text" id="codeSoldiers" placeholder="الكود العسكري (مثال: FPI-101)" required>
+                <input type="text" id="nameSoldiers" placeholder="اسم العسكري" required>
+                <input type="text" id="roleSoldiers" placeholder="الفرقة / القسم (مثال: FPI)">
+                <select id="rankSoldiers">
+                    <option value="0 — Agent Trainee">0 — Agent Trainee</option>
+                    <option value="1 — Field Agent">1 — Field Agent</option>
+                    <option value="2 — Special Agent">2 — Special Agent</option>
+                    <option value="3 — Field Supervisor">3 — Field Supervisor</option>
+                    <option value="4 — Unit Cheif">4 — Unit Cheif</option>
+                    <option value="5 — Inspector General">5 — Inspector General</option>
+                    <option value="6 — Senior Special Agent">6 — Senior Special Agent</option>
+                    <option value="7 — Supervisory Special Agent">7 — Supervisory Special Agent</option>
+                    <option value="8 — Special Agent in Charge">8 — Special Agent in Charge</option>
+                    <option value="9 — Executive Assistant Director">9 — Executive Assistant Director</option>
+                    <option value="10 — Assistant Director">10 — Assistant Director</option>
+                    <option value="11 — Associate Deputy Director">11 — Associate Deputy Director</option>
+                    <option value="12 — Deputy Director">12 — Deputy Director</option>
+                    <option value="13 — Director Of FBI">13 — Director Of FBI</option>
+                </select>
+                <select id="statusSoldiers">
+                    <option value="في الخدمة">في الخدمة</option>
+                    <option value="إجازة">إجازة</option>
+                    <option value="موقوف">موقوف</option>
+                </select>
+                <button type="submit" class="btn btn-submit">+ إضافة عسكري</button>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الكود العسكري</th>
+                            <th>الاسم</th>
+                            <th>الرتبة</th>
+                            <th>الفرقة / القسم</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodySoldiers"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================= الصفحة 3: أسماء الشؤون ================= -->
+        <div id="affairsNames" class="page-section">
+            <div class="section-header">
+                <h2>سجل أسماء الشؤون - قطاع FPI</h2>
+                <div class="controls-bar">
+                    <input type="text" class="search-box" id="searchAffairs" oninput="renderRoster('affairs')" placeholder="ابحث بالاسم أو الكود أو المنصب...">
+                    <select class="filter-select" id="filterStatusAffairs" onchange="renderRoster('affairs')">
+                        <option value="ALL">جميع الحالات</option>
+                        <option value="في الخدمة">في الخدمة</option>
+                        <option value="إجازة">إجازة</option>
+                        <option value="موقوف">موقوف</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportRoster('affairs')">تصدير JSON</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importAffairs').click()">استيراد</button>
+                    <input type="file" id="importAffairs" accept=".json" style="display:none" onchange="importRoster(event, 'affairs')">
+                    <button class="btn btn-secondary" onclick="resetRoster('affairs')">استعادة الافتراضي</button>
+                </div>
+            </div>
+
+            <div class="stats-bar" id="statsAffairs"></div>
+
+            <form class="add-form" onsubmit="addMember(event, 'affairs')">
+                <input type="text" id="codeAffairs" placeholder="الكود (مثال: FPI-A01)" required>
+                <input type="text" id="nameAffairs" placeholder="اسم المسؤول / العسكري" required>
+                <input type="text" id="roleAffairs" placeholder="المسمى / القسم (مثال: شؤون الأفراد)">
+                <select id="rankAffairs">
+                    <option value="قائد القطاع">قائد القطاع</option>
+                    <option value="نائب القائد">نائب القائد</option>
+                    <option value="عقيد">عقيد</option>
+                    <option value="مقدم">مقدم</option>
+                    <option value="نقيب">نقيب</option>
+                    <option value="ملازم">ملازم</option>
+                    <option value="رئيس رقباء">رئيس رقباء</option>
+                    <option value="رقيب أول">رقيب أول</option>
+                    <option value="رقيب">رقيب</option>
+                </select>
+                <select id="statusAffairs">
+                    <option value="في الخدمة">في الخدمة</option>
+                    <option value="إجازة">إجازة</option>
+                    <option value="موقوف">موقوف</option>
+                </select>
+                <button type="submit" class="btn btn-submit">+ إضافة للشؤون</button>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الكود</th>
+                            <th>الاسم</th>
+                            <th>الرتبة</th>
+                            <th>المسمى / القسم</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyAffairs"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================= الصفحة 4: أسماء الأكاديمي ================= -->
+        <div id="academyNames" class="page-section">
+            <div class="section-header">
+                <h2>سجل أسماء الأكاديمي - قطاع FPI</h2>
+                <div class="controls-bar">
+                    <input type="text" class="search-box" id="searchAcademy" oninput="renderRoster('academy')" placeholder="ابحث بالاسم أو الكود أو الدفعة...">
+                    <select class="filter-select" id="filterStatusAcademy" onchange="renderRoster('academy')">
+                        <option value="ALL">جميع الحالات</option>
+                        <option value="في الخدمة">في الخدمة</option>
+                        <option value="إجازة">إجازة</option>
+                        <option value="موقوف">موقوف</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportRoster('academy')">تصدير JSON</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importAcademy').click()">استيراد</button>
+                    <input type="file" id="importAcademy" accept=".json" style="display:none" onchange="importRoster(event, 'academy')">
+                    <button class="btn btn-secondary" onclick="resetRoster('academy')">استعادة الافتراضي</button>
+                </div>
+            </div>
+
+            <div class="stats-bar" id="statsAcademy"></div>
+
+            <form class="add-form" onsubmit="addMember(event, 'academy')">
+                <input type="text" id="codeAcademy" placeholder="الكود (مثال: ACD-01)" required>
+                <input type="text" id="nameAcademy" placeholder="اسم منسوب الأكاديمي" required>
+                <input type="text" id="roleAcademy" placeholder="الدفعة / المسار (مثال: الدفعة 12)">
+                <select id="rankAcademy">
+                    <option value="مدرب أكاديمي">مدرب أكاديمي</option>
+                    <option value="مرشح">مرشح</option>
+                    <option value="طالب عسكري">طالب عسكري</option>
+                    <option value="جندي مستجد">جندي مستجد</option>
+                </select>
+                <select id="statusAcademy">
+                    <option value="في الخدمة">في الخدمة</option>
+                    <option value="إجازة">إجازة</option>
+                    <option value="موقوف">موقوف</option>
+                </select>
+                <button type="submit" class="btn btn-submit">+ إضافة للأكاديمي</button>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الكود</th>
+                            <th>الاسم</th>
+                            <th>الرتبة / الصفة</th>
+                            <th>الدفعة / المسار</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyAcademy"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================= الصفحة 5: أسماء المتدربين ================= -->
+        <div id="traineesNames" class="page-section">
+            <div class="section-header">
+                <h2>سجل أسماء المتدربين - قطاع FPI</h2>
+                <div class="controls-bar">
+                    <input type="text" class="search-box" id="searchTrainees" oninput="renderRoster('trainees')" placeholder="ابحث عن متدرب بالاسم أو الكود...">
+                    <select class="filter-select" id="filterStatusTrainees" onchange="renderRoster('trainees')">
+                        <option value="ALL">جميع الحالات</option>
+                        <option value="في الخدمة">في الخدمة</option>
+                        <option value="إجازة">إجازة</option>
+                        <option value="موقوف">موقوف</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportRoster('trainees')">تصدير JSON</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importTrainees').click()">استيراد</button>
+                    <input type="file" id="importTrainees" accept=".json" style="display:none" onchange="importRoster(event, 'trainees')">
+                    <button class="btn btn-secondary" onclick="resetRoster('trainees')">استعادة الافتراضي</button>
+                </div>
+            </div>
+
+            <div class="stats-bar" id="statsTrainees"></div>
+
+            <form class="add-form" onsubmit="addMember(event, 'trainees')">
+                <input type="text" id="codeTrainees" placeholder="كود المتدرب (مثال: TRN-01)" required>
+                <input type="text" id="nameTrainees" placeholder="اسم المتدرب" required>
+                <input type="text" id="roleTrainees" placeholder="الدورة / المجموعة (مثال: دورة التأسيس 1)">
+                <select id="rankTrainees">
+                    <option value="0 — Agent Trainee">0 — Agent Trainee</option>
+                    <option value="متدرب مستجد">متدرب مستجد</option>
+                    <option value="مرشح تدريب">مرشح تدريب</option>
+                </select>
+                <select id="statusTrainees">
+                    <option value="في الخدمة">في الخدمة</option>
+                    <option value="إجازة">إجازة</option>
+                    <option value="موقوف">موقوف</option>
+                </select>
+                <button type="submit" class="btn btn-submit">+ إضافة متدرب</button>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>كود المتدرب</th>
+                            <th>الاسم</th>
+                            <th>الرتبة / المستوى</th>
+                            <th>الدورة / المجموعة</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyTrainees"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================= الصفحة 6: الشؤون الإدارية ================= -->
+        <div id="affairs" class="page-section">
+            <div class="section-header">
+                <h2>إدارة الشؤون العسكرية والتنظيمية - FPI</h2>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>شروط التقديم</h3>
+                    <ul>
+                        <li><strong>البدلة الرسمية:</strong> لبس بدلة رسمية مناسبة.</li>
+                        <li><strong>السيرة الذاتية:</strong> تقديم CV خاص بك.</li>
+                        <li><strong>المهارات:</strong> امتلاك مهارات وحبال جيدة.</li>
+                        <li><strong>البروتوكولات:</strong> حفظ جميع البروتوكولات العسكرية.</li>
+                        <li><strong>السلوك:</strong> الالتزام بالاحترام المتبادل.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>الأنظمة واللوائح العامة</h3>
+                    <ul>
+                        <li><strong>الالتزام بالراديو:</strong> يمنع التحدث في الموجة الرئيسية لغير الضرورة أو بدون استخدام الأكواد المعتمدة.</li>
+                        <li><strong>الهندام والمركبات:</strong> الالتزام بالزي الرسمي المخصص لكل رتبة وعدم تعديل المركبات الحكومية.</li>
+                        <li><strong>التسلسل القيادي:</strong> احترام الرتب الأعلى وتنفيذ الأوامر الميدانية فوراً.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>شروط الترقيات والتكريم</h3>
+                    <ul>
+                        <li><strong>ساعات التواجد:</strong> إتمام الحد الأدنى من ساعات الخدمة الأسبوعية المحددة من القيادة.</li>
+                        <li><strong>الانضباط:</strong> خلو السجل العسكري من المخالفات والإنذارات خلال آخر أسبوعين.</li>
+                        <li><strong>التقارير:</strong> رفع تقارير الحالات الجنائية (Code 6) بدقة واحترافية.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>المخالفات والجزاءات</h3>
+                    <ul>
+                        <li><strong>مخالفة درجة أولى:</strong> استخدام السلاح بدون تصريح أو كود (فصل مباشر).</li>
+                        <li><strong>مخالفة درجة ثانية:</strong> التقصير في تلبية نداء الدعم 10-23 (إنذار + خصم).</li>
+                        <li><strong>مخالفة درجة ثالثة:</strong> عدم الالتزام بأكواد الراديو (تنبيه شفهي ثم كتابي).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>نموذج تقديم سريع - قطاع FPI</h2>
+            </div>
+            <form class="apply-form" onsubmit="submitApplication(event)">
+                <div class="apply-grid">
+                    <input type="text" id="appName" placeholder="الاسم الكامل للمتقدم" required>
+                    <input type="text" id="appCode" placeholder="الكود أو الآيدي المقترح (مثال: TRN-10)" required>
+                    <select id="appSuit">
+                        <option value="ملتزم ببدلة رسمية">البدلة الرسمية: ملتزم ببدلة رسمية</option>
+                        <option value="سيتم تجهيز البدلة الرسمية">البدلة الرسمية: سيتم تجهيزها</option>
+                    </select>
+                    <input type="text" id="appSkills" placeholder="مستوى المهارات والحبال (مثال: حبال ممتازة ومهارات عالية)" required>
+                </div>
+                <textarea id="appCv" rows="3" placeholder="اكتب السيرة الذاتية (CV) الخاصة بك أو رابطها وخبراتك..." required></textarea>
+                <label class="checkbox-row" style="margin-top:10px;">
+                    <input type="checkbox" id="appAgree" required>
+                    <span>أقر بحفظ جميع البروتوكولات العسكرية، والالتزام بالبدلة الرسمية والـ CV والمهارات والحبال الجيدة والاحترام المتبادل.</span>
+                </label>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-submit">إضافة المتقدم إلى سجل المتدربين</button>
+                    <button type="button" class="btn btn-secondary" onclick="copyApplicationText()">نسخ نص الطلب</button>
+                </div>
+            </form>
+
+            <div class="section-header">
+                <h2>الإعلانات والتعاميم الإدارية</h2>
+            </div>
+            <div class="card">
+                <ul>
+                    <li><strong>[تعميم رقم 14]:</strong> على جميع الوحدات الميدانية مراجعة جدول أكواد <span class="code-badge">Ten Codes</span> وتطبيقها حرفياً في البلاغات.</li>
+                    <li><strong>[تعميم رقم 15]:</strong> فتح باب التقديم على فرقة التدخل السريع لدى قسم الشؤون العسكرية.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="toast" id="toastBox"></div>
+
+    <footer>
+        جميع الحقوق محفوظة لقطاع FPI &copy; 2026 | بوابة العمليات والشؤون العسكرية
+    </footer>
+
+    <script>
+        const KEYS = {
+            soldiers: 'fpi_soldiers_names_v3',
+            affairs: 'fpi_affairs_names_v1',
+            academy: 'fpi_academy_names_v1',
+            trainees: 'fpi_trainees_names_v3'
+        };
+
+        const defaults = {
+            soldiers: [
+                { id: 1, code: 'GHOST', name: 'BLACK GHOST', rank: '13 — Director Of FBI', role: 'FPI', status: 'في الخدمة' },
+                { id: 2, code: 'F-0', name: 'VECTOR MARK', rank: '12 — Deputy Director', role: 'FPI', status: 'في الخدمة' },
+                { id: 3, code: 'T-2', name: 'Aaron Black', rank: '6 — Senior Special Agent', role: 'FPI', status: 'في الخدمة' },
+                { id: 4, code: 'T-1', name: 'RED MARK', rank: '6 — Senior Special Agent', role: 'FPI', status: 'في الخدمة' },
+                { id: 5, code: 'A-90', name: 'ALPHA ALDEB', rank: '2 — Special Agent', role: 'FPI', status: 'في الخدمة' },
+                { id: 6, code: 'A-100', name: 'EVN Sqar', rank: '1 — Field Agent', role: 'FPI', status: 'في الخدمة' },
+                { id: 7, code: 'A-101', name: 'JON SLAMNKA', rank: '0 — Agent Trainee', role: 'FPI', status: 'في الخدمة' }
+            ],
+            affairs: [
+                { id: 101, code: 'FPI-02', name: 'سعود القحطاني', rank: 'نائب القائد', role: 'الشؤون العسكرية', status: 'في الخدمة' },
+                { id: 102, code: 'FPI-14', name: 'ماجد السبيعي', rank: 'نقيب', role: 'شؤون الأفراد والترقيات', status: 'في الخدمة' }
+            ],
+            academy: [
+                { id: 201, code: 'ACD-01', name: 'طارق المالكي', rank: 'مدرب أكاديمي', role: 'الإشراف والتدريب الميداني', status: 'في الخدمة' }
+            ],
+            trainees: []
+        };
+
+        const rosters = {
+            soldiers: loadData('soldiers'),
+            affairs: loadData('affairs'),
+            academy: loadData('academy'),
+            trainees: loadData('trainees')
+        };
+
+        const config = {
+            soldiers: {
+                searchId: 'searchSoldiers',
+                filterId: 'filterStatusSoldiers',
+                bodyId: 'bodySoldiers',
+                statsId: 'statsSoldiers',
+                codeId: 'codeSoldiers',
+                nameId: 'nameSoldiers',
+                roleId: 'roleSoldiers',
+                rankId: 'rankSoldiers',
+                statusId: 'statusSoldiers',
+                label: 'إجمالي العساكر',
+                defaultRole: 'FPI',
+                fileName: 'fpi-soldiers-names.json'
+            },
+            affairs: {
+                searchId: 'searchAffairs',
+                filterId: 'filterStatusAffairs',
+                bodyId: 'bodyAffairs',
+                statsId: 'statsAffairs',
+                codeId: 'codeAffairs',
+                nameId: 'nameAffairs',
+                roleId: 'roleAffairs',
+                rankId: 'rankAffairs',
+                statusId: 'statusAffairs',
+                label: 'إجمالي الشؤون',
+                defaultRole: 'الشؤون الإدارية',
+                fileName: 'fpi-affairs-names.json'
+            },
+            academy: {
+                searchId: 'searchAcademy',
+                filterId: 'filterStatusAcademy',
+                bodyId: 'bodyAcademy',
+                statsId: 'statsAcademy',
+                codeId: 'codeAcademy',
+                nameId: 'nameAcademy',
+                roleId: 'roleAcademy',
+                rankId: 'rankAcademy',
+                statusId: 'statusAcademy',
+                label: 'إجمالي الأكاديمي',
+                defaultRole: 'الأكاديمية العسكرية',
+                fileName: 'fpi-academy-names.json'
+            },
+            trainees: {
+                searchId: 'searchTrainees',
+                filterId: 'filterStatusTrainees',
+                bodyId: 'bodyTrainees',
+                statsId: 'statsTrainees',
+                codeId: 'codeTrainees',
+                nameId: 'nameTrainees',
+                roleId: 'roleTrainees',
+                rankId: 'rankTrainees',
+                statusId: 'statusTrainees',
+                label: 'إجمالي المتدربين',
+                defaultRole: 'التدريب الأساسي',
+                fileName: 'fpi-trainees-names.json'
+            }
+        };
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.classList.add('show');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.remove('show'), 2200);
+        }
+
+        function initProtocolCopyButtons() {
+            const tables = document.querySelectorAll('.protocol-table');
+            tables.forEach(table => {
+                const rows = table.querySelectorAll('tbody tr');
+                rows.forEach(row => {
+                    const exampleCell = row.cells[3];
+                    if (!exampleCell) return;
+                    const rawText = exampleCell.innerText.trim();
+                    if (!rawText || rawText === '-') return;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'btn-copy';
+                    btn.textContent = 'نسخ المثال';
+                    btn.onclick = () => {
+                        navigator.clipboard?.writeText(rawText);
+                        showToast('تم نسخ المثال');
+                    };
+                    exampleCell.appendChild(document.createElement('br'));
+                    exampleCell.appendChild(btn);
+                });
+            });
+        }
+
+        function loadData(type) {
+            try {
+                const saved = localStorage.getItem(KEYS[type]);
+                return saved ? JSON.parse(saved) : [...defaults[type]];
+            } catch (e) {
+                return [...defaults[type]];
+            }
+        }
+
+        function saveData(type) {
+            localStorage.setItem(KEYS[type], JSON.stringify(rosters[type]));
+        }
+
+        function showPage(pageId, btn) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            if (btn) {
+                btn.classList.add('active');
+            } else {
+                const matchingBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick')?.includes(`'${pageId}'`));
+                if (matchingBtn) matchingBtn.classList.add('active');
+            }
+        }
+
+        function filterProtocols() {
+            const input = document.getElementById('searchProtocols').value.toLowerCase();
+            const tables = document.querySelectorAll('.protocol-table');
+            tables.forEach(table => {
+                const rows = table.getElementsByTagName('tr');
+                for (let i = 1; i < rows.length; i++) {
+                    const rowText = rows[i].textContent.toLowerCase();
+                    rows[i].style.display = rowText.includes(input) ? '' : 'none';
+                }
+            });
+        }
+
+        function getStatusClass(status) {
+            if (status === 'في الخدمة') return 'status-active';
+            if (status === 'إجازة') return 'status-leave';
+            return 'status-suspended';
+        }
+
+        function updateStats(type) {
+            const list = rosters[type];
+            const cfg = config[type];
+            const total = list.length;
+            const activeCount = list.filter(item => item.status === 'في الخدمة').length;
+            const leaveCount = list.filter(item => item.status === 'إجازة').length;
+            const suspendedCount = list.filter(item => item.status === 'موقوف').length;
+
+            document.getElementById(cfg.statsId).innerHTML = `
+                <div class="stat-pill">${cfg.label}: <strong>${total}</strong></div>
+                <div class="stat-pill">في الخدمة: <strong>${activeCount}</strong></div>
+                <div class="stat-pill">إجازة: <strong>${leaveCount}</strong></div>
+                <div class="stat-pill">موقوف: <strong>${suspendedCount}</strong></div>
+            `;
+        }
+
+        function renderRoster(type) {
+            updateStats(type);
+            const cfg = config[type];
+            const query = document.getElementById(cfg.searchId).value.trim().toLowerCase();
+            const statusFilter = document.getElementById(cfg.filterId).value;
+            const tbody = document.getElementById(cfg.bodyId);
+
+            const filtered = rosters[type].filter(item => {
+                const matchesStatus = statusFilter === 'ALL' || item.status === statusFilter;
+                const matchesQuery = !query ||
+                    item.code.toLowerCase().includes(query) ||
+                    item.name.toLowerCase().includes(query) ||
+                    item.rank.toLowerCase().includes(query) ||
+                    (item.role || '').toLowerCase().includes(query);
+                return matchesStatus && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">لا توجد أسماء مسجلة حالياً</td></tr>`;
+                return;
+            }
+
+            const canPromote = (type === 'trainees' || type === 'academy');
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr>
+                    <td><span class="code-badge">${escapeHtml(item.code)}</span></td>
+                    <td><strong>${escapeHtml(item.name)}</strong></td>
+                    <td><span class="rank-tag">${escapeHtml(item.rank)}</span></td>
+                    <td>${escapeHtml(item.role || cfg.defaultRole)}</td>
+                    <td><span class="status-badge ${getStatusClass(item.status)}">${escapeHtml(item.status)}</span></td>
+                    <td>
+                        <button class="btn btn-edit" onclick="editMember('${type}', ${item.id})">تعديل</button>
+                        <button class="btn btn-toggle" onclick="cycleStatus('${type}', ${item.id})">تغيير الحالة</button>
+                        ${canPromote ? `<button class="btn btn-promote" onclick="promoteToSoldiers('${type}', ${item.id})">ترقية للعساكر</button>` : ''}
+                        <button class="btn btn-danger" onclick="deleteMember('${type}', ${item.id})">حذف</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function addMember(e, type) {
+            e.preventDefault();
+            const cfg = config[type];
+            const code = document.getElementById(cfg.codeId).value.trim();
+            const name = document.getElementById(cfg.nameId).value.trim();
+            const role = document.getElementById(cfg.roleId).value.trim() || cfg.defaultRole;
+            const rank = document.getElementById(cfg.rankId).value;
+            const status = document.getElementById(cfg.statusId).value;
+
+            if (!code || !name) return;
+
+            rosters[type].push({
+                id: Date.now(),
+                code,
+                name,
+                rank,
+                role,
+                status
+            });
+
+            saveData(type);
+            renderRoster(type);
+            e.target.reset();
+            showToast('تمت الإضافة بنجاح');
+        }
+
+        function editMember(type, id) {
+            const target = rosters[type].find(item => item.id === id);
+            if (!target) return;
+
+            const newCode = prompt('تعديل الكود:', target.code);
+            if (newCode === null) return;
+            const newName = prompt('تعديل الاسم:', target.name);
+            if (newName === null) return;
+            const newRank = prompt('تعديل الرتبة:', target.rank);
+            if (newRank === null) return;
+            const newRole = prompt('تعديل القسم / الفرقة:', target.role || config[type].defaultRole);
+            if (newRole === null) return;
+
+            target.code = newCode.trim() || target.code;
+            target.name = newName.trim() || target.name;
+            target.rank = newRank.trim() || target.rank;
+            target.role = newRole.trim() || config[type].defaultRole;
+
+            saveData(type);
+            renderRoster(type);
+            showToast('تم تحديث البيانات');
+        }
+
+        function promoteToSoldiers(fromType, id) {
+            const target = rosters[fromType].find(item => item.id === id);
+            if (!target) return;
+
+            rosters.soldiers.push({
+                id: Date.now(),
+                code: target.code,
+                name: target.name,
+                rank: '0 — Agent Trainee',
+                role: 'FPI',
+                status: 'في الخدمة'
+            });
+
+            rosters[fromType] = rosters[fromType].filter(item => item.id !== id);
+            saveData('soldiers');
+            saveData(fromType);
+            renderRoster('soldiers');
+            renderRoster(fromType);
+            showToast(`تم نقل ${target.name} إلى أسماء العساكر`);
+        }
+
+        function cycleStatus(type, id) {
+            const order = ['في الخدمة', 'إجازة', 'موقوف'];
+            const target = rosters[type].find(item => item.id === id);
+            if (!target) return;
+            const nextIndex = (order.indexOf(target.status) + 1) % order.length;
+            target.status = order[nextIndex];
+            saveData(type);
+            renderRoster(type);
+        }
+
+        function deleteMember(type, id) {
+            if (!confirm('هل أنت متأكد من حذف هذا الاسم من السجل؟')) return;
+            rosters[type] = rosters[type].filter(item => item.id !== id);
+            saveData(type);
+            renderRoster(type);
+            showToast('تم الحذف');
+        }
+
+        function resetRoster(type) {
+            if (!confirm('هل تريد استعادة القائمة الافتراضية لهذا القسم؟')) return;
+            rosters[type] = [...defaults[type]];
+            saveData(type);
+            renderRoster(type);
+            showToast('تمت استعادة القائمة الافتراضية');
+        }
+
+        function exportRoster(type) {
+            const dataStr = JSON.stringify(rosters[type], null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = config[type].fileName;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importRoster(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed)) {
+                        rosters[type] = parsed;
+                        saveData(type);
+                        renderRoster(type);
+                        alert('تم استيراد القائمة بنجاح.');
+                    } else {
+                        alert('صيغة الملف غير صحيحة.');
+                    }
+                } catch (err) {
+                    alert('تعذر قراءة الملف.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function buildApplicationSummary() {
+            const name = document.getElementById('appName').value.trim();
+            const code = document.getElementById('appCode').value.trim();
+            const suit = document.getElementById('appSuit').value;
+            const skills = document.getElementById('appSkills').value.trim();
+            const cv = document.getElementById('appCv').value.trim();
+
+            return [
+                `طلب تقديم - قطاع FPI`,
+                `الاسم: ${name || '-'}`,
+                `الكود / الآيدي: ${code || '-'}`,
+                `البدلة الرسمية: ${suit}`,
+                `المهارات والحبال: ${skills || '-'}`,
+                `السيرة الذاتية (CV): ${cv || '-'}`,
+                `الالتزام بالبروتوكولات والاحترام المتبادل: نعم`
+            ].join('\n');
+        }
+
+        function submitApplication(e) {
+            e.preventDefault();
+            const name = document.getElementById('appName').value.trim();
+            const code = document.getElementById('appCode').value.trim();
+            const skills = document.getElementById('appSkills').value.trim();
+            const cv = document.getElementById('appCv').value.trim();
+            if (!name || !code) return;
+
+            rosters.trainees.push({
+                id: Date.now(),
+                code,
+                name,
+                rank: '0 — Agent Trainee',
+                role: skills || 'متقدم جديد',
+                status: 'في الخدمة'
+            });
+
+            saveData('trainees');
+            renderRoster('trainees');
+            navigator.clipboard?.writeText(buildApplicationSummary());
+            e.target.reset();
+            showToast('تمت إضافة المتقدم للمتدربين ونسخ ملخص الطلب');
+            showPage('traineesNames');
+        }
+
+        function copyApplicationText() {
+            navigator.clipboard?.writeText(buildApplicationSummary());
+            showToast('تم نسخ نص طلب التقديم');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        initProtocolCopyButtons();
+        renderRoster('soldiers');
+        renderRoster('affairs');
+        renderRoster('academy');
+        renderRoster('trainees');
+    </script>
+</body>
+</html>
